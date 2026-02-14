@@ -1,59 +1,17 @@
 kubernetes:
-  # Kubernetes cluster context (leave empty for current context)
-  context: ""
-  # Kubeconfig file path (leave empty for default)
-  kubeconfig: ""
-
-analyzer:
-  # Time window for metrics analysis
-  metrics_window: "7d"
-  # Sampling interval for metrics
-  sample_interval: "5m"
-  # Percentile for resource usage (95th percentile recommended)
-  percentile: 95
-  # Minimum samples required for analysis
-  min_samples: 100
-
-optimizer:
-  # Safety margin for recommendations (20% = 1.2x multiplier)
-  safety_margin: 0.2
-  # Minimum resource requests
-  min_cpu_request: "10m"
-  min_memory_request: "32Mi"
-  # Maximum resource limits
-  max_cpu_limit: "8000m"
-  max_memory_limit: "16Gi"
-  # Enable bin packing optimization
-  enable_bin_packing: true
-  # Target node utilization for bin packing
-  target_utilization: 0.8
-
-finops:
-  # Cloud provider (aws, gcp, azure)
-  provider: "aws"
-  # Cost per CPU core per hour
-  cpu_cost_per_hour: 0.05
-  # Cost per GB memory per hour
-  memory_cost_per_hour: 0.01
-  # Enable cost reports
-  generate_cost_report: true
-
-api:
-  # API server host
-  host: "0.0.0.0"
-  # API server port
-  port: 8000
-  # Enable Prometheus metrics endpoint
-  enable_metrics: true
-  # API key for authentication (optional)
-  api_key: ""
-
-logging:
-  level: "INFO"
-  format: "json"
+  context: "minikube"
+  kubeconfig: ~/.kube/config
   
-prometheus:
-  # Prometheus server URL
-  url: "http://prometheus:9090"
-  # Enable Prometheus integration
-  enabled: false
+analyzer:
+  metrics_window: 7d
+  sample_interval: 5m
+  percentile: 95
+  
+optimizer:
+  safety_margin: 0.2
+  target_utilization: 0.8
+  
+api:
+  host: 0.0.0.0
+  port: 8000
+  debug: false
