@@ -5,6 +5,7 @@ import click
 import json
 
 @click.group()
+@click.version_option(version="0.3.1")
 def cli():
     """K8s Resource Optimizer CLI"""
     pass
